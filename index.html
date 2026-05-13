@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f04d37" />
+    <meta
+      name="description"
+      content="Pomodo is a local-first focus timer and task planner with installable PWA support."
+    />
+    <script>
+      (() => {
+        const storageKey = 'pomodo:prefs'
+        const root = document.documentElement
+
+        const resolveTheme = (theme) => {
+          if (theme === 'dark' || theme === 'light') return theme
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+
+        try {
+          const raw = window.localStorage.getItem(storageKey)
+          const parsed = raw ? JSON.parse(raw) : {}
+          const theme = parsed?.theme ?? 'system'
+          const locale = parsed?.locale ?? 'en'
+          const resolvedTheme = resolveTheme(theme)
+
+          root.dataset.theme = theme
+          root.dataset.resolvedTheme = resolvedTheme
+          root.lang = locale
+        } catch {
+          root.dataset.theme = 'system'
+          root.dataset.resolvedTheme = resolveTheme('system')
+          root.lang = 'en'
+        }
+      })()
+    </script>
+    <title>Pomodo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
